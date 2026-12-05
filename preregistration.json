@@ -1,0 +1,70 @@
+{
+  "experiment": "speed-eigengap-v2",
+  "date": "2026-11-08",
+  "primary_endpoint": "optimisation steps to reach cross-modal Procrustes alignment 0.90",
+  "eigengap_definition": "mu[K]^g - mu[K+1]^g, K = 4 slow modes, g = sampling horizon",
+  "claims": {
+    "P1": "identity slope interval overlaps [-1.2, -0.8]: the fixed-predictor law is close to, but not exactly, 1/eigengap",
+    "P2": "each learned residual predictor has a slope interval overlapping [-2.6, -1.6], and is steeper than identity by at least 0.7",
+    "P3": "depth invariance: the interval of slope(mlp_res2) - slope(mlp_res) lies inside (-0.7, +0.7), and the cost ratio mlp_res2/mlp_res is between 0.67 and 1.5 at every gap",
+    "P4": "capacity boundary: the linear diagnostic reaches 0.90 at the largest eigengap in most worlds, and at a materially lower rate at the next horizon"
+  },
+  "primary_variants": [
+    "identity",
+    "mlp_res",
+    "mlp_res2"
+  ],
+  "diagnostic_variants": [
+    "linear"
+  ],
+  "gap_grid": {
+    "A": [
+      4,
+      8,
+      12,
+      16,
+      20
+    ],
+    "B": [
+      4,
+      6,
+      8,
+      10,
+      12
+    ]
+  },
+  "worlds": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5"
+  ],
+  "train_seeds": [
+    0
+  ],
+  "threshold": 0.9,
+  "check_every": 100,
+  "batch_size": 512,
+  "learning_rate": 0.001,
+  "whitening_weight": 10.0,
+  "censoring_rule": "a run that does not reach 0.90 within its budget is right-censored; budget is recorded as the step count and the run is flagged",
+  "exclusion_rule": "none for primary arms; linear is excluded from slope fits by design",
+  "analysis": "within-world log-log OLS (world fixed effects); slope per variant; 2000 bootstrap resamples over worlds for CIs and slope differences",
+  "secondary_endpoints": [
+    "terminal Procrustes alignment",
+    "Procrustes alignment to the true latent (expected to saturate)"
+  ],
+  "validity_checks": [
+    "second eigenvalue > 0.7",
+    "TV(P^g, uniform) > 0.1 at every g",
+    "eigengap strictly decreasing in g"
+  ]
+}

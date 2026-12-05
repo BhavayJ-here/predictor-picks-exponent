@@ -1,0 +1,15 @@
+# Paper notebook: executed on Kaggle with Python 3.13 / torch 2.11.
+# Extension track: executed locally on Python 3.14 / torch 2.15.0 (the pins below).
+# Results do not depend on the build except for individual step counts near
+# stall-then-escape events.
+
+numpy==2.5.3
+pandas==3.0.5
+matplotlib==3.11.2
+torch==2.15.0
+
+# only needed to execute the notebooks headlessly
+nbformat==5.11.0
+nbclient==0.11.0
+nbconvert==7.17.1
+ipykernel==7.3.0

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# notebooks
+.ipynb_checkpoints/
+
+# run artefacts that are not evidence
+_logs/
+*.log
+*.err.log
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# results/ and results_ext/ are deliberately NOT ignored:
+# they are the evidence, and they are small.
