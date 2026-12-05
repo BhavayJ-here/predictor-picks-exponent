@@ -1,7 +1,7 @@
 The Predictor Picks the Exponent: Convergence-Time Scaling in Latent-Variable Prediction
 https://zenodo.org/records/24864919-- paper preprint
 download here----https://github.com/BhavayJ-here/predictor-picks-exponent/raw/refs/heads/main/Predictor%20picks%20the%20exponent.pdf
-
+or, visit Predictor picks the exponent.md / https://raw.githubusercontent.com/BhavayJ-here/predictor-picks-exponent/main/Predictor%20picks%20the%20exponent.md
 
 Code and results for the paper. CPU only.
 
