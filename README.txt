@@ -1,4 +1,5 @@
 The Predictor Picks the Exponent: Convergence-Time Scaling in Latent-Variable Prediction
+https://zenodo.org/records/24864919-- paper preprint
 
 Code and results for the paper. CPU only.
 
